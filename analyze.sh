@@ -10,8 +10,8 @@ access_src=./logs/$1/access.log
 error_dst=./reports/$1/error.log
 access_dst=./reports/$1/access.log
 summary_dst=./reports/$1/summary.txt
-errors=$(grep "ERROR" ${error_src})
 mkdir -p ./reports/$1
+grep -q  "ERROR" ${error_src}
 if [ $? -eq 0 ]
 then
 	touch ${error_dst}
