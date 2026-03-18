@@ -1,0 +1,79 @@
+2025-10-11 00:03:40 [ERROR]: File not found
+2025-10-11 00:08:56 [INFO]: Background job completed
+2025-10-11 00:16:02 [FATAL]: Disk full (this is an ERROR in message)
+2025-10-11 00:16:17 [FATAL]: Out of memory
+2025-10-11 00:18:54 [ERROR]: Invalid configuration
+2025-10-11 00:23:03 [WARN]: Retrying upstream request
+2025-10-11 00:32:34 [INFO]: Client disconnected
+2025-10-11 00:41:30 [ERROR]: Permission denied
+2025-10-11 00:41:45 [FATAL]: Disk full
+2025-10-11 00:43:34 [INFO]: Cache refreshed
+2025-10-11 00:44:05 [FATAL]: Disk full
+2025-10-11 00:56:00 [INFO]: Background job completed
+2025-10-11 01:12:43 [ERROR]: Permission denied
+2025-10-11 01:22:10 [INFO]: Cache refreshed
+2025-10-11 01:29:17 [WARN]: Connection timeout (this is an ERROR in message)
+2025-10-11 01:34:23 [ERROR]: File not found
+2025-10-11 01:35:15 [FATAL]: Critical service unavailable
+2025-10-11 01:37:53 [WARN]: Disk usage above threshold
+2025-10-11 01:45:19 [INFO]: Cache refreshed (this is an ERROR in message)
+2025-10-11 01:47:32 [FATAL]: Out of memory
+2025-10-11 02:17:37 [ERROR]: Invalid configuration
+2025-10-11 02:22:08 [WARN]: High memory usage detected
+2025-10-11 02:33:44 [ERROR]: File not found
+2025-10-11 02:44:02 [ERROR]: Database connection failed
+2025-10-11 02:59:51 [FATAL]: Out of memory
+2025-10-11 03:05:11 [FATAL]: Kernel panic detected
+2025-10-11 03:10:55 [ERROR]: Permission denied
+2025-10-11 03:11:04 [WARN]: Disk usage above threshold
+2025-10-11 03:13:49 [INFO]: Configuration reloaded
+2025-10-11 03:18:43 [INFO]: Background job completed
+2025-10-11 03:26:29 [ERROR]: Invalid configuration
+2025-10-11 03:32:52 [ERROR]: Database connection failed
+2025-10-11 03:34:18 [ERROR]: Invalid configuration
+2025-10-11 03:35:28 [FATAL]: Out of memory
+2025-10-11 03:36:41 [FATAL]: Critical service unavailable
+2025-10-11 03:36:48 [ERROR]: File not found
+2025-10-11 03:42:20 [INFO]: Cache refreshed
+2025-10-11 03:58:22 [ERROR]: File not found
+2025-10-11 04:04:01 [FATAL]: Disk full (this is an ERROR in message)
+2025-10-11 04:30:30 [ERROR]: File not found
+2025-10-11 04:33:21 [WARN]: Connection timeout
+2025-10-11 04:40:59 [WARN]: Retrying upstream request
+2025-10-11 04:42:06 [ERROR]: Database connection failed
+2025-10-11 04:53:29 [INFO]: Background job completed
+2025-10-11 05:06:14 [WARN]: Retrying upstream request
+2025-10-11 05:17:10 [WARN]: Retrying upstream request
+2025-10-11 05:20:19 [WARN]: Retrying upstream request
+2025-10-11 05:22:44 [ERROR]: Database connection failed
+2025-10-11 05:40:34 [ERROR]: File not found
+2025-10-11 05:52:11 [INFO]: Cache refreshed
+2025-10-11 05:55:39 [WARN]: High memory usage detected
+2025-10-11 05:57:10 [INFO]: Client disconnected
+2025-10-11 05:57:32 [INFO]: Cache refreshed
+2025-10-11 06:10:58 [INFO]: Client disconnected (this is an ERROR in message)
+2025-10-11 06:11:43 [INFO]: Cache refreshed
+2025-10-11 06:19:42 [INFO]: Cache refreshed
+2025-10-11 06:31:47 [INFO]: Background job completed (this is an ERROR in message)
+2025-10-11 06:37:30 [INFO]: Background job completed
+2025-10-11 07:22:36 [WARN]: Connection timeout
+2025-10-11 07:26:59 [WARN]: Connection timeout
+2025-10-11 07:33:42 [INFO]: Configuration reloaded (this is an ERROR in message)
+2025-10-11 07:47:00 [ERROR]: File not found
+2025-10-11 07:48:46 [FATAL]: Disk full
+2025-10-11 07:59:53 [ERROR]: Permission denied
+2025-10-11 08:11:57 [INFO]: Cache refreshed
+2025-10-11 08:14:24 [WARN]: Connection timeout
+2025-10-11 08:16:04 [WARN]: High memory usage detected
+2025-10-11 08:22:07 [ERROR]: Permission denied
+2025-10-11 08:23:36 [INFO]: Cache refreshed
+2025-10-11 08:24:59 [WARN]: Retrying upstream request
+2025-10-11 08:29:41 [INFO]: Cache refreshed
+2025-10-11 08:32:16 [ERROR]: Invalid configuration
+2025-10-11 08:34:37 [ERROR]: File not found
+2025-10-11 08:36:45 [ERROR]: Permission denied
+2025-10-11 08:47:14 [WARN]: Connection timeout
+2025-10-11 08:49:30 [FATAL]: Kernel panic detected
+2025-10-11 08:53:17 [WARN]: High memory usage detected
+2025-10-11 08:55:55 [FATAL]: Kernel panic detected
+2025-10-11 08:56:34 [INFO]: Configuration reloaded

@@ -1,0 +1,87 @@
+2025-10-22 00:06:39 [FATAL]: Critical service unavailable
+2025-10-22 00:07:44 [INFO]: Client disconnected
+2025-10-22 00:30:04 [INFO]: Client disconnected
+2025-10-22 00:30:53 [FATAL]: Out of memory
+2025-10-22 00:39:51 [INFO]: Configuration reloaded
+2025-10-22 00:44:44 [FATAL]: Disk full
+2025-10-22 00:54:33 [ERROR]: Database connection failed
+2025-10-22 01:04:34 [ERROR]: Permission denied
+2025-10-22 01:17:46 [INFO]: Configuration reloaded
+2025-10-22 01:37:11 [INFO]: Background job completed
+2025-10-22 01:43:19 [FATAL]: Critical service unavailable
+2025-10-22 01:53:32 [WARN]: Connection timeout (this is an ERROR in message)
+2025-10-22 02:02:52 [INFO]: Configuration reloaded
+2025-10-22 02:03:35 [ERROR]: File not found
+2025-10-22 02:05:01 [ERROR]: Permission denied
+2025-10-22 02:10:37 [WARN]: Connection timeout
+2025-10-22 02:10:55 [FATAL]: Critical service unavailable
+2025-10-22 02:19:48 [WARN]: Retrying upstream request
+2025-10-22 02:20:36 [FATAL]: Disk full
+2025-10-22 02:22:47 [FATAL]: Disk full
+2025-10-22 02:25:04 [INFO]: Configuration reloaded
+2025-10-22 02:27:10 [WARN]: Connection timeout
+2025-10-22 02:36:40 [WARN]: Connection timeout
+2025-10-22 02:38:46 [WARN]: Disk usage above threshold
+2025-10-22 02:40:06 [FATAL]: Kernel panic detected
+2025-10-22 02:44:22 [ERROR]: Invalid configuration
+2025-10-22 02:51:00 [ERROR]: Permission denied
+2025-10-22 02:58:58 [WARN]: Retrying upstream request
+2025-10-22 03:15:46 [ERROR]: Invalid configuration
+2025-10-22 03:20:08 [WARN]: Retrying upstream request
+2025-10-22 03:21:46 [INFO]: Client disconnected
+2025-10-22 03:21:55 [WARN]: Retrying upstream request
+2025-10-22 03:23:21 [WARN]: Disk usage above threshold
+2025-10-22 03:32:42 [ERROR]: Permission denied
+2025-10-22 03:45:06 [FATAL]: Kernel panic detected
+2025-10-22 03:49:43 [FATAL]: Kernel panic detected
+2025-10-22 03:54:08 [WARN]: Connection timeout
+2025-10-22 03:55:05 [FATAL]: Critical service unavailable
+2025-10-22 04:15:45 [WARN]: Retrying upstream request
+2025-10-22 04:16:49 [WARN]: High memory usage detected
+2025-10-22 04:18:34 [WARN]: Retrying upstream request (this is an ERROR in message)
+2025-10-22 04:22:01 [ERROR]: File not found
+2025-10-22 04:48:24 [INFO]: Configuration reloaded
+2025-10-22 04:49:23 [WARN]: Disk usage above threshold
+2025-10-22 05:02:28 [WARN]: High memory usage detected
+2025-10-22 05:18:08 [WARN]: Retrying upstream request
+2025-10-22 05:20:24 [INFO]: Client disconnected (this is an ERROR in message)
+2025-10-22 05:30:25 [WARN]: Retrying upstream request
+2025-10-22 05:32:13 [ERROR]: Permission denied
+2025-10-22 05:34:02 [ERROR]: File not found
+2025-10-22 05:34:21 [WARN]: High memory usage detected
+2025-10-22 05:42:51 [WARN]: Disk usage above threshold
+2025-10-22 05:43:49 [INFO]: Configuration reloaded
+2025-10-22 05:45:16 [ERROR]: Database connection failed
+2025-10-22 05:51:14 [WARN]: Disk usage above threshold
+2025-10-22 05:58:09 [FATAL]: Critical service unavailable
+2025-10-22 05:58:51 [WARN]: High memory usage detected
+2025-10-22 06:06:25 [ERROR]: Invalid configuration
+2025-10-22 06:08:39 [INFO]: Background job completed
+2025-10-22 06:14:50 [WARN]: Retrying upstream request
+2025-10-22 06:15:37 [INFO]: Cache refreshed
+2025-10-22 06:22:01 [FATAL]: Kernel panic detected
+2025-10-22 06:29:24 [FATAL]: Kernel panic detected
+2025-10-22 06:35:22 [INFO]: Configuration reloaded
+2025-10-22 06:36:21 [WARN]: Disk usage above threshold
+2025-10-22 06:42:36 [WARN]: Connection timeout (this is an ERROR in message)
+2025-10-22 06:47:43 [ERROR]: Permission denied
+2025-10-22 06:48:21 [FATAL]: Critical service unavailable
+2025-10-22 07:05:35 [WARN]: Disk usage above threshold
+2025-10-22 07:10:23 [WARN]: High memory usage detected
+2025-10-22 07:11:27 [ERROR]: Permission denied
+2025-10-22 07:17:03 [FATAL]: Out of memory
+2025-10-22 07:21:25 [FATAL]: Critical service unavailable (this is an ERROR in message)
+2025-10-22 07:21:50 [ERROR]: Database connection failed
+2025-10-22 07:24:46 [ERROR]: Database connection failed
+2025-10-22 07:38:25 [ERROR]: Database connection failed
+2025-10-22 07:42:37 [INFO]: Cache refreshed
+2025-10-22 07:49:12 [WARN]: Retrying upstream request
+2025-10-22 07:50:06 [ERROR]: Database connection failed
+2025-10-22 07:54:13 [INFO]: Configuration reloaded
+2025-10-22 08:05:13 [ERROR]: Invalid configuration
+2025-10-22 08:11:46 [ERROR]: File not found
+2025-10-22 08:17:07 [ERROR]: File not found
+2025-10-22 08:17:23 [FATAL]: Kernel panic detected
+2025-10-22 08:35:37 [FATAL]: Critical service unavailable
+2025-10-22 08:40:36 [ERROR]: Invalid configuration
+2025-10-22 08:47:27 [INFO]: Background job completed

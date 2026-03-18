@@ -1,0 +1,70 @@
+2025-06-23 00:05:11 [INFO]: Cache refreshed
+2025-06-23 00:07:24 [ERROR]: File not found
+2025-06-23 00:22:31 [FATAL]: Disk full
+2025-06-23 00:33:40 [FATAL]: Out of memory (this is an ERROR in message)
+2025-06-23 00:48:29 [INFO]: Cache refreshed
+2025-06-23 00:48:56 [ERROR]: File not found
+2025-06-23 00:59:35 [WARN]: Connection timeout
+2025-06-23 01:03:32 [INFO]: Configuration reloaded
+2025-06-23 01:14:26 [WARN]: Disk usage above threshold
+2025-06-23 01:22:08 [WARN]: Disk usage above threshold
+2025-06-23 01:22:35 [ERROR]: File not found
+2025-06-23 01:27:27 [ERROR]: File not found
+2025-06-23 01:33:04 [ERROR]: Permission denied
+2025-06-23 01:39:49 [INFO]: Configuration reloaded
+2025-06-23 01:44:13 [FATAL]: Kernel panic detected
+2025-06-23 01:44:51 [FATAL]: Critical service unavailable
+2025-06-23 01:55:43 [ERROR]: Permission denied
+2025-06-23 02:01:54 [INFO]: Client disconnected
+2025-06-23 02:12:44 [ERROR]: Invalid configuration
+2025-06-23 02:16:23 [FATAL]: Out of memory
+2025-06-23 02:17:11 [FATAL]: Critical service unavailable
+2025-06-23 02:38:12 [FATAL]: Disk full (this is an ERROR in message)
+2025-06-23 02:50:28 [ERROR]: Database connection failed
+2025-06-23 02:50:42 [INFO]: Configuration reloaded
+2025-06-23 03:13:32 [ERROR]: Database connection failed
+2025-06-23 03:17:17 [ERROR]: File not found
+2025-06-23 03:31:04 [ERROR]: Permission denied
+2025-06-23 03:32:41 [FATAL]: Out of memory
+2025-06-23 03:34:58 [FATAL]: Out of memory
+2025-06-23 03:41:48 [WARN]: High memory usage detected
+2025-06-23 03:48:38 [ERROR]: Invalid configuration
+2025-06-23 03:53:28 [FATAL]: Kernel panic detected
+2025-06-23 03:57:07 [ERROR]: File not found
+2025-06-23 04:20:10 [ERROR]: File not found
+2025-06-23 04:29:33 [ERROR]: File not found
+2025-06-23 04:30:47 [ERROR]: File not found
+2025-06-23 04:45:05 [WARN]: High memory usage detected (this is an ERROR in message)
+2025-06-23 05:01:21 [INFO]: Cache refreshed
+2025-06-23 05:04:07 [FATAL]: Kernel panic detected
+2025-06-23 05:06:01 [FATAL]: Disk full (this is an ERROR in message)
+2025-06-23 05:08:51 [WARN]: Connection timeout
+2025-06-23 05:10:43 [WARN]: Connection timeout (this is an ERROR in message)
+2025-06-23 05:18:59 [INFO]: Cache refreshed
+2025-06-23 05:26:07 [WARN]: High memory usage detected (this is an ERROR in message)
+2025-06-23 05:28:35 [FATAL]: Out of memory
+2025-06-23 05:36:37 [FATAL]: Kernel panic detected
+2025-06-23 05:46:30 [ERROR]: Invalid configuration
+2025-06-23 05:48:18 [ERROR]: Permission denied
+2025-06-23 06:01:57 [WARN]: Retrying upstream request
+2025-06-23 06:09:15 [FATAL]: Kernel panic detected
+2025-06-23 06:18:19 [INFO]: Client disconnected
+2025-06-23 06:23:50 [WARN]: Disk usage above threshold
+2025-06-23 06:24:54 [WARN]: Retrying upstream request
+2025-06-23 06:39:28 [INFO]: Background job completed
+2025-06-23 06:45:15 [FATAL]: Disk full
+2025-06-23 06:46:00 [INFO]: Cache refreshed
+2025-06-23 07:05:59 [ERROR]: File not found
+2025-06-23 07:12:50 [INFO]: Configuration reloaded
+2025-06-23 07:15:10 [INFO]: Background job completed
+2025-06-23 07:25:08 [ERROR]: Database connection failed
+2025-06-23 07:25:40 [FATAL]: Critical service unavailable
+2025-06-23 07:32:48 [INFO]: Cache refreshed
+2025-06-23 07:34:05 [FATAL]: Disk full
+2025-06-23 08:24:54 [INFO]: Client disconnected
+2025-06-23 08:29:31 [INFO]: Client disconnected
+2025-06-23 08:30:15 [FATAL]: Disk full
+2025-06-23 08:32:17 [ERROR]: Database connection failed
+2025-06-23 08:37:02 [ERROR]: File not found
+2025-06-23 08:49:28 [FATAL]: Disk full
+2025-06-23 08:56:17 [ERROR]: File not found

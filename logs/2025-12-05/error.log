@@ -1,0 +1,49 @@
+2025-12-05 00:13:19 [INFO]: Cache refreshed
+2025-12-05 00:27:03 [INFO]: Cache refreshed
+2025-12-05 00:29:15 [FATAL]: Out of memory
+2025-12-05 00:30:29 [INFO]: Cache refreshed
+2025-12-05 00:39:56 [INFO]: Background job completed
+2025-12-05 00:48:36 [FATAL]: Disk full
+2025-12-05 00:57:14 [INFO]: Client disconnected
+2025-12-05 01:51:43 [FATAL]: Kernel panic detected
+2025-12-05 02:02:11 [FATAL]: Out of memory
+2025-12-05 02:25:03 [INFO]: Background job completed
+2025-12-05 02:34:52 [ERROR]: File not found
+2025-12-05 02:39:56 [WARN]: Retrying upstream request
+2025-12-05 02:43:52 [INFO]: Cache refreshed
+2025-12-05 02:48:05 [ERROR]: Database connection failed
+2025-12-05 02:48:20 [ERROR]: Permission denied
+2025-12-05 02:55:50 [FATAL]: Disk full
+2025-12-05 03:02:04 [INFO]: Background job completed
+2025-12-05 03:03:24 [ERROR]: Invalid configuration
+2025-12-05 03:24:22 [ERROR]: Invalid configuration
+2025-12-05 03:28:32 [INFO]: Configuration reloaded
+2025-12-05 03:41:58 [INFO]: Client disconnected
+2025-12-05 03:42:14 [WARN]: Retrying upstream request
+2025-12-05 03:49:39 [ERROR]: Permission denied
+2025-12-05 03:57:58 [INFO]: Cache refreshed
+2025-12-05 04:12:38 [ERROR]: File not found
+2025-12-05 04:32:04 [INFO]: Configuration reloaded
+2025-12-05 04:55:41 [INFO]: Background job completed
+2025-12-05 04:57:25 [WARN]: High memory usage detected
+2025-12-05 05:07:14 [WARN]: High memory usage detected
+2025-12-05 05:23:59 [WARN]: Disk usage above threshold
+2025-12-05 05:39:04 [INFO]: Cache refreshed
+2025-12-05 05:48:52 [WARN]: Retrying upstream request
+2025-12-05 05:51:39 [WARN]: Retrying upstream request
+2025-12-05 05:53:04 [INFO]: Background job completed
+2025-12-05 06:06:11 [WARN]: Retrying upstream request
+2025-12-05 06:07:41 [FATAL]: Critical service unavailable
+2025-12-05 06:16:40 [FATAL]: Disk full
+2025-12-05 06:17:48 [INFO]: Cache refreshed
+2025-12-05 06:18:59 [WARN]: High memory usage detected
+2025-12-05 06:35:06 [FATAL]: Critical service unavailable
+2025-12-05 07:01:08 [INFO]: Cache refreshed
+2025-12-05 07:08:43 [INFO]: Client disconnected
+2025-12-05 07:09:44 [ERROR]: File not found
+2025-12-05 07:11:55 [WARN]: High memory usage detected
+2025-12-05 07:38:46 [FATAL]: Disk full
+2025-12-05 07:56:20 [FATAL]: Disk full (this is an ERROR in message)
+2025-12-05 07:57:08 [ERROR]: Invalid configuration
+2025-12-05 08:26:24 [INFO]: Background job completed
+2025-12-05 08:53:57 [ERROR]: File not found

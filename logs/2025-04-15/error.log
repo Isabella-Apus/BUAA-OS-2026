@@ -1,0 +1,57 @@
+2025-04-15 00:01:36 [ERROR]: Invalid configuration
+2025-04-15 00:23:56 [FATAL]: Critical service unavailable
+2025-04-15 00:49:58 [WARN]: Disk usage above threshold
+2025-04-15 00:59:26 [WARN]: Connection timeout
+2025-04-15 01:02:37 [INFO]: Background job completed
+2025-04-15 01:05:55 [WARN]: High memory usage detected
+2025-04-15 01:06:46 [FATAL]: Disk full
+2025-04-15 01:10:35 [ERROR]: File not found
+2025-04-15 01:23:32 [INFO]: Background job completed
+2025-04-15 01:23:46 [FATAL]: Critical service unavailable
+2025-04-15 01:32:14 [ERROR]: Permission denied
+2025-04-15 02:14:40 [WARN]: Retrying upstream request (this is an ERROR in message)
+2025-04-15 02:25:36 [WARN]: High memory usage detected
+2025-04-15 02:25:48 [WARN]: Disk usage above threshold
+2025-04-15 02:29:22 [FATAL]: Critical service unavailable (this is an ERROR in message)
+2025-04-15 02:33:38 [ERROR]: File not found
+2025-04-15 02:42:10 [INFO]: Cache refreshed
+2025-04-15 02:47:21 [FATAL]: Critical service unavailable
+2025-04-15 03:08:11 [INFO]: Background job completed (this is an ERROR in message)
+2025-04-15 03:20:08 [INFO]: Configuration reloaded
+2025-04-15 03:20:57 [FATAL]: Disk full
+2025-04-15 03:25:28 [FATAL]: Kernel panic detected
+2025-04-15 03:27:08 [INFO]: Client disconnected
+2025-04-15 03:28:02 [FATAL]: Critical service unavailable
+2025-04-15 03:30:18 [INFO]: Client disconnected
+2025-04-15 03:37:18 [INFO]: Background job completed
+2025-04-15 03:41:23 [ERROR]: Invalid configuration
+2025-04-15 03:45:47 [INFO]: Client disconnected (this is an ERROR in message)
+2025-04-15 03:47:17 [INFO]: Background job completed
+2025-04-15 04:05:05 [ERROR]: File not found
+2025-04-15 04:11:02 [INFO]: Configuration reloaded
+2025-04-15 04:24:47 [INFO]: Background job completed
+2025-04-15 04:55:27 [INFO]: Configuration reloaded
+2025-04-15 04:59:31 [WARN]: Retrying upstream request
+2025-04-15 05:01:09 [FATAL]: Disk full (this is an ERROR in message)
+2025-04-15 05:18:01 [FATAL]: Disk full
+2025-04-15 05:21:37 [INFO]: Cache refreshed
+2025-04-15 05:22:23 [INFO]: Background job completed
+2025-04-15 05:30:08 [ERROR]: Database connection failed
+2025-04-15 05:35:01 [INFO]: Cache refreshed
+2025-04-15 05:45:18 [INFO]: Background job completed
+2025-04-15 06:01:03 [ERROR]: Invalid configuration
+2025-04-15 06:02:45 [ERROR]: Database connection failed
+2025-04-15 06:39:47 [FATAL]: Kernel panic detected
+2025-04-15 06:41:20 [WARN]: Disk usage above threshold (this is an ERROR in message)
+2025-04-15 07:05:41 [ERROR]: Permission denied
+2025-04-15 07:10:28 [ERROR]: Permission denied
+2025-04-15 07:12:40 [FATAL]: Disk full
+2025-04-15 07:24:45 [WARN]: Connection timeout
+2025-04-15 07:38:23 [INFO]: Background job completed
+2025-04-15 07:50:34 [WARN]: Disk usage above threshold (this is an ERROR in message)
+2025-04-15 07:53:18 [INFO]: Background job completed
+2025-04-15 07:59:51 [INFO]: Background job completed
+2025-04-15 08:10:52 [ERROR]: Permission denied
+2025-04-15 08:22:03 [ERROR]: Invalid configuration
+2025-04-15 08:42:22 [ERROR]: Permission denied
+2025-04-15 08:44:03 [WARN]: Disk usage above threshold

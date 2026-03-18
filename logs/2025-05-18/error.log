@@ -1,0 +1,43 @@
+2025-05-18 00:05:48 [ERROR]: Invalid configuration
+2025-05-18 00:06:48 [WARN]: Retrying upstream request
+2025-05-18 00:08:11 [ERROR]: Permission denied
+2025-05-18 00:08:11 [INFO]: Cache refreshed
+2025-05-18 00:12:31 [ERROR]: File not found
+2025-05-18 00:33:55 [ERROR]: File not found
+2025-05-18 01:07:48 [ERROR]: File not found
+2025-05-18 01:34:20 [WARN]: Connection timeout
+2025-05-18 01:54:07 [ERROR]: Database connection failed
+2025-05-18 01:58:26 [INFO]: Client disconnected
+2025-05-18 02:03:42 [WARN]: Disk usage above threshold
+2025-05-18 02:22:59 [INFO]: Client disconnected
+2025-05-18 02:24:52 [INFO]: Client disconnected
+2025-05-18 02:39:08 [ERROR]: Database connection failed
+2025-05-18 02:59:05 [WARN]: Connection timeout (this is an ERROR in message)
+2025-05-18 02:59:55 [INFO]: Client disconnected
+2025-05-18 03:04:05 [FATAL]: Critical service unavailable
+2025-05-18 03:20:07 [WARN]: Retrying upstream request
+2025-05-18 03:37:09 [INFO]: Cache refreshed
+2025-05-18 04:05:09 [WARN]: Disk usage above threshold
+2025-05-18 04:30:12 [INFO]: Configuration reloaded
+2025-05-18 04:34:44 [WARN]: High memory usage detected
+2025-05-18 04:37:05 [INFO]: Configuration reloaded
+2025-05-18 04:42:21 [INFO]: Background job completed
+2025-05-18 04:58:54 [FATAL]: Critical service unavailable
+2025-05-18 05:00:52 [FATAL]: Kernel panic detected
+2025-05-18 05:12:57 [FATAL]: Disk full (this is an ERROR in message)
+2025-05-18 05:19:53 [FATAL]: Out of memory
+2025-05-18 05:32:29 [FATAL]: Kernel panic detected
+2025-05-18 05:55:59 [INFO]: Background job completed
+2025-05-18 06:06:10 [INFO]: Configuration reloaded
+2025-05-18 06:27:09 [ERROR]: Invalid configuration
+2025-05-18 06:31:24 [WARN]: Connection timeout (this is an ERROR in message)
+2025-05-18 07:03:57 [FATAL]: Disk full
+2025-05-18 07:11:31 [INFO]: Client disconnected
+2025-05-18 07:22:51 [INFO]: Client disconnected
+2025-05-18 07:50:07 [ERROR]: Invalid configuration
+2025-05-18 08:06:42 [FATAL]: Out of memory
+2025-05-18 08:14:37 [WARN]: Retrying upstream request
+2025-05-18 08:20:56 [WARN]: Retrying upstream request
+2025-05-18 08:21:12 [INFO]: Background job completed (this is an ERROR in message)
+2025-05-18 08:28:43 [FATAL]: Out of memory
+2025-05-18 08:41:15 [ERROR]: File not found

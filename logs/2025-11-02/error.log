@@ -1,0 +1,88 @@
+2025-11-02 00:05:29 [INFO]: Background job completed
+2025-11-02 00:11:37 [FATAL]: Kernel panic detected (this is an ERROR in message)
+2025-11-02 00:22:16 [FATAL]: Out of memory
+2025-11-02 00:27:03 [INFO]: Cache refreshed
+2025-11-02 00:30:26 [INFO]: Cache refreshed (this is an ERROR in message)
+2025-11-02 00:31:45 [INFO]: Background job completed
+2025-11-02 00:35:06 [FATAL]: Out of memory
+2025-11-02 00:40:03 [INFO]: Background job completed
+2025-11-02 00:41:02 [WARN]: Connection timeout
+2025-11-02 00:52:43 [INFO]: Configuration reloaded
+2025-11-02 00:53:39 [WARN]: Disk usage above threshold
+2025-11-02 00:55:16 [INFO]: Configuration reloaded
+2025-11-02 00:59:00 [WARN]: Disk usage above threshold
+2025-11-02 01:04:29 [WARN]: High memory usage detected
+2025-11-02 01:12:56 [FATAL]: Kernel panic detected (this is an ERROR in message)
+2025-11-02 01:25:17 [ERROR]: Permission denied
+2025-11-02 01:29:51 [ERROR]: File not found
+2025-11-02 01:40:47 [WARN]: Connection timeout
+2025-11-02 01:41:40 [INFO]: Cache refreshed
+2025-11-02 01:55:16 [ERROR]: File not found
+2025-11-02 01:55:17 [WARN]: Disk usage above threshold
+2025-11-02 01:59:31 [ERROR]: Database connection failed
+2025-11-02 02:13:45 [INFO]: Cache refreshed
+2025-11-02 02:20:07 [FATAL]: Critical service unavailable
+2025-11-02 02:23:52 [FATAL]: Kernel panic detected
+2025-11-02 02:24:08 [INFO]: Cache refreshed
+2025-11-02 02:28:56 [FATAL]: Critical service unavailable
+2025-11-02 02:46:45 [WARN]: Connection timeout
+2025-11-02 02:51:12 [ERROR]: File not found
+2025-11-02 03:08:48 [WARN]: High memory usage detected
+2025-11-02 03:09:26 [ERROR]: File not found
+2025-11-02 03:17:37 [INFO]: Configuration reloaded
+2025-11-02 03:19:03 [INFO]: Client disconnected
+2025-11-02 03:34:49 [ERROR]: Database connection failed
+2025-11-02 03:47:14 [INFO]: Configuration reloaded
+2025-11-02 03:52:16 [WARN]: Connection timeout
+2025-11-02 03:55:50 [INFO]: Client disconnected
+2025-11-02 03:59:10 [INFO]: Background job completed
+2025-11-02 03:59:29 [WARN]: Disk usage above threshold
+2025-11-02 04:00:18 [FATAL]: Critical service unavailable
+2025-11-02 04:02:07 [INFO]: Background job completed
+2025-11-02 04:05:43 [WARN]: Connection timeout
+2025-11-02 04:16:37 [INFO]: Cache refreshed (this is an ERROR in message)
+2025-11-02 04:20:38 [FATAL]: Critical service unavailable
+2025-11-02 04:26:20 [INFO]: Client disconnected
+2025-11-02 04:26:42 [WARN]: Connection timeout
+2025-11-02 04:27:33 [ERROR]: Database connection failed
+2025-11-02 04:52:56 [INFO]: Cache refreshed
+2025-11-02 04:53:31 [INFO]: Client disconnected
+2025-11-02 05:00:59 [FATAL]: Out of memory
+2025-11-02 05:17:46 [FATAL]: Critical service unavailable
+2025-11-02 05:40:08 [ERROR]: Permission denied
+2025-11-02 05:48:35 [ERROR]: Invalid configuration
+2025-11-02 05:50:08 [ERROR]: Database connection failed
+2025-11-02 05:53:29 [INFO]: Client disconnected
+2025-11-02 06:05:29 [ERROR]: Invalid configuration
+2025-11-02 06:05:51 [INFO]: Client disconnected
+2025-11-02 06:13:35 [ERROR]: Database connection failed
+2025-11-02 06:23:43 [WARN]: High memory usage detected
+2025-11-02 06:24:19 [INFO]: Client disconnected
+2025-11-02 06:24:52 [ERROR]: File not found
+2025-11-02 06:38:54 [INFO]: Client disconnected
+2025-11-02 06:39:18 [FATAL]: Disk full (this is an ERROR in message)
+2025-11-02 06:48:17 [INFO]: Background job completed
+2025-11-02 06:49:45 [INFO]: Client disconnected
+2025-11-02 06:52:12 [FATAL]: Disk full
+2025-11-02 06:58:25 [INFO]: Configuration reloaded
+2025-11-02 06:58:44 [WARN]: Retrying upstream request
+2025-11-02 06:59:17 [ERROR]: Permission denied
+2025-11-02 07:03:18 [FATAL]: Out of memory
+2025-11-02 07:05:08 [WARN]: Disk usage above threshold (this is an ERROR in message)
+2025-11-02 07:06:12 [ERROR]: Permission denied
+2025-11-02 07:06:39 [ERROR]: Invalid configuration
+2025-11-02 07:27:55 [WARN]: High memory usage detected
+2025-11-02 07:29:38 [ERROR]: File not found
+2025-11-02 07:32:01 [WARN]: Retrying upstream request
+2025-11-02 07:34:00 [WARN]: Retrying upstream request
+2025-11-02 07:55:13 [INFO]: Configuration reloaded
+2025-11-02 08:10:01 [FATAL]: Disk full
+2025-11-02 08:13:40 [FATAL]: Disk full
+2025-11-02 08:18:03 [ERROR]: Database connection failed
+2025-11-02 08:18:13 [ERROR]: File not found
+2025-11-02 08:19:33 [WARN]: High memory usage detected
+2025-11-02 08:23:05 [ERROR]: Database connection failed
+2025-11-02 08:25:02 [INFO]: Configuration reloaded
+2025-11-02 08:35:56 [WARN]: High memory usage detected
+2025-11-02 08:36:17 [FATAL]: Kernel panic detected
+2025-11-02 08:49:11 [ERROR]: Database connection failed
