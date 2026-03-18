@@ -31,4 +31,4 @@ clean:
 # TODO: fill the clean command
 
 # TODO: setup PHONY rules
-.PHONY: clean,run
+.PHONY: clean run
