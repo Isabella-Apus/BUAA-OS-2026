@@ -1,0 +1,21 @@
+2025-04-15 00:01:36 [ERROR]: Invalid configuration
+2025-04-15 01:10:35 [ERROR]: File not found
+2025-04-15 01:32:14 [ERROR]: Permission denied
+2025-04-15 02:14:40 [WARN]: Retrying upstream request (this is an ERROR in message)
+2025-04-15 02:29:22 [FATAL]: Critical service unavailable (this is an ERROR in message)
+2025-04-15 02:33:38 [ERROR]: File not found
+2025-04-15 03:08:11 [INFO]: Background job completed (this is an ERROR in message)
+2025-04-15 03:41:23 [ERROR]: Invalid configuration
+2025-04-15 03:45:47 [INFO]: Client disconnected (this is an ERROR in message)
+2025-04-15 04:05:05 [ERROR]: File not found
+2025-04-15 05:01:09 [FATAL]: Disk full (this is an ERROR in message)
+2025-04-15 05:30:08 [ERROR]: Database connection failed
+2025-04-15 06:01:03 [ERROR]: Invalid configuration
+2025-04-15 06:02:45 [ERROR]: Database connection failed
+2025-04-15 06:41:20 [WARN]: Disk usage above threshold (this is an ERROR in message)
+2025-04-15 07:05:41 [ERROR]: Permission denied
+2025-04-15 07:10:28 [ERROR]: Permission denied
+2025-04-15 07:50:34 [WARN]: Disk usage above threshold (this is an ERROR in message)
+2025-04-15 08:10:52 [ERROR]: Permission denied
+2025-04-15 08:22:03 [ERROR]: Invalid configuration
+2025-04-15 08:42:22 [ERROR]: Permission denied
