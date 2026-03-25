@@ -148,11 +148,30 @@ void vprintfmt(fmt_callback_t out, void *data, const char *fmt, va_list ap) {
 			fmt--;
 			break;
 
+		case 'k':
+			s = (char *)va_arg(ap, char*);
+			print_str(out, data, s,width,ladjust);
+			char* string=" => ";
+			print_str(out, data,string,4,0);
+			if(long_flag)
+				num = va_arg(ap, long int);
+			else
+				num = va_arg(ap, int);
+			neg_flag=0;
+			if(num<0){
+				num=-num;
+				neg_flag=1;
+			}
+			print_num(out,data,num,10,neg_flag,width,ladjust,padc,0);
+			break;
+
 		default:
 			/* output this char as it is */
 			out(data, fmt, 1);
 		}
 		fmt++;
+
+
 	}
 }
 
