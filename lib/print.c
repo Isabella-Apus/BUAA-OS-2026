@@ -331,7 +331,7 @@ void scan_c(scan_callback_t in, void *data, char *ch, int *ch_valid, char *cp) {
 	ensure_char(in,data,ch,ch_valid);
 	if(*ch_valid==1){
 		*cp=*ch;
-		ch_valid=0;
+		*ch_valid=0;
 	}
 
 }
