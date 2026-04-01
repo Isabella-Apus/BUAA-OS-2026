@@ -31,6 +31,7 @@ int readelf64(const void *binary, size_t size) {
     const Elf64_Ehdr *ehdr = NULL;
     // 设置 ELF64 文件头 ehdr
     // ----- Lab1-Exam: Your code here. (1/5) -----
+	ehdr=(Elf64_Ehdr *)binary;
 
     // 检查文件头 ehdr，判断文件是否为 ELF64 文件
     if (!is_elf_format(ehdr, size)) {
@@ -41,6 +42,7 @@ int readelf64(const void *binary, size_t size) {
     unsigned int section_count;
     // 读取节头总数 section_count
     // ----- Lab1-Exam: Your code here. (2/5) -----
+	section_count=ehdr->e_shnum;
 
     const Elf64_Shdr *sh_table;	 // 节头表
     const Elf64_Shdr *shstrShdr; // 节名称字符串表的节头
@@ -52,6 +54,8 @@ int readelf64(const void *binary, size_t size) {
     // 【提示：请大家仔细阅读题面，理解 相关知识说明 中 C. 节名称字符串表 的知识点。】
     // 在下方完成 节名称字符串表的节头 shstrShdr 与 节名称字符串表的内容字符串 shstrtab 的获取。
     // ----- Lab1-Exam: Your code here. (3/5) -----
+	shstrShdr =(Elf64_Shdr*)&sh_table[ehdr->e_shstrndx];
+	shstrtab=(char *)binary+shstrShdr->sh_offset;
 
     const char *sectionName; // 提取节名称用的临时变量
     int symtabIndex = -1;    // 记录符号表.symtab的节头在节头表中的索引(下标)
@@ -62,20 +66,24 @@ int readelf64(const void *binary, size_t size) {
     for (i = 0; i < section_count; i++) {
 	sectionName = shstrtab + sh_table[i].sh_name;
 
-	int matchSymtab;
+	int matchSymtab=0;
 	// 判断当前节名称是否为 ".symtab"，如果是则matchSymtab为非0，否则为0
 	// ----- Lab1-Exam: Your code here. (4/5) -----
+	if(strcmp(sectionName,".symtab")==0){
+		matchSymtab=1;
+			}
 
 	if (matchSymtab) {
 	    // 记录符号表.symtab的节头在节头表中的索引(下标)
 	    // ----- Lab1-Exam: Your code here. (5/5) -----
+		symtabIndex=i;
 	}
 
 	// 提示：请在【至少完成 Lab1-Exam: Your code here. (3/5)】后，
 	// 取消下方 `printf(...);` 两行的注释，以输出每个节的信息（节名称、sh_offset、sh_size）；
 	// 提前取消注释会访问非法内存地址而导致程序崩溃。
-	// printf("[%d]\tname=\"%s\"\toffset=0x%lx\tsize=%lu\n", i, sectionName,
-	//     (unsigned long)sh_table[i].sh_offset, (unsigned long)sh_table[i].sh_size);
+	 printf("[%d]\tname=\"%s\"\toffset=0x%lx\tsize=%lu\n", i, sectionName,
+	     (unsigned long)sh_table[i].sh_offset, (unsigned long)sh_table[i].sh_size);
     }
 
     if (symtabIndex < 0) {
