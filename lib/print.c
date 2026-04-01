@@ -34,6 +34,25 @@ void vprintfmt(fmt_callback_t out, void *data, const char *fmt, va_list ap) {
 		/* Exercise 1.4: Your code here. (4/8) */
 		fmt++;
 
+		/* // public solution(exercise 1.1 to 1.4)
+		int length=0;
+		s=fmt;
+		for(;*fmt!='\0';fmt++){
+			if(*fmt!='%'){
+				length++;
+			}else{
+				out(data,s,length);
+				length=0;
+				fmt++;
+				break;
+			}
+		}
+		out(data,s,length);
+		if(!*fmt){
+			break;
+		}
+		*/
+
 		/* check format flag */
 		/* Exercise 1.4: Your code here. (5/8) */
 		padc=' ';
@@ -50,7 +69,7 @@ void vprintfmt(fmt_callback_t out, void *data, const char *fmt, va_list ap) {
 		/* get width */
 		/* Exercise 1.4: Your code here. (6/8) */
 		width=0;
-		for(;*fmt>='0'&&*fmt<='9';fmt++){
+		for(;(*fmt>='0')&&(*fmt<='9');fmt++){
 			width*=10;
 			width+=(*fmt-'0');
 		}

@@ -54,6 +54,10 @@ int readelf(const void *binary, size_t size) {
 		const Elf32_Shdr *shdr;
 		unsigned int addr;
 		/* Exercise 1.1: Your code here. (2/2) */
+		/* public solution
+		shdr=(Elf32_Shdr *)sh_table+i;
+		addr=shdr->sh_addr
+		*/
 		shdr=sh_table+i*sh_entry_size;
 		addr=shdr->sh_addr;
 
