@@ -22,4 +22,6 @@ void _panic(const char *, int, const char *, const char *, ...)
 		}                                                                                  \
 	} while (0)
 
+int scank(const char *fmt, ...);
+
 #endif /* _printk_h_ */
