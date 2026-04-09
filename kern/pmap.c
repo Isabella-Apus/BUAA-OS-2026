@@ -325,6 +325,28 @@ void page_remove(Pde *pgdir, u_int asid, u_long va) {
 	return;
 }
 /* End of Key Code "page_remove" */
+u_int page_conditional_remove(Pde *pgdir, u_int asid, u_int perm_mask, u_long begin_va, u_long end_va){
+	Pte *pte;
+	u_long tmp=begin_va;
+	u_int sum=0;
+	while(tmp<end_va){
+		struct Page *pp = page_lookup(pgdir, tmp, &pte);
+		if(pp == NULL){
+			tmp+=PAGE_SIZE;
+			continue;
+		}
+		if(!(*pte & perm_mask)){
+			tmp+=PAGE_SIZE;
+			continue;
+		}
+		page_decref(pp);
+		*pte=0;
+		tlb_invalidate(asid, tmp);
+		sum++;
+		tmp+=PAGE_SIZE;
+	}
+	return sum;
+}
 
 void physical_memory_manage_check(void) {
 	struct Page *pp, *pp0, *pp1, *pp2;
