@@ -539,8 +539,9 @@ int create_self_map(Pde *pgdir, u_int asid, u_long base) {
 		}
 	}
 	for(int i=0;i<1024;i++){
-		struct Page * pp = pa2page(PADDR((void *)pgdir+(i<<2)));
-		page_insert(pgdir, asid, pp, base+i*PAGE_SIZE,0);
+		struct Page * pp = page_lookup(pgdir,(u_long)pgdir+(i<<22),NULL);
+		if(pp!=NULL)
+			page_insert(pgdir, asid, pp, base+i*PAGE_SIZE,0);
 	}
 	return count;
 }
