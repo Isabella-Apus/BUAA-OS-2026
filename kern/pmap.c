@@ -531,7 +531,7 @@ int create_self_map(Pde *pgdir, u_int asid, u_long base) {
 	int count = 0;
 	/* Your Code Here (1/4) */
 	Pte *ppte;
-	for(u_long va=base; va<=base+1024*PAGE_SIZE; va+=PAGE_SIZE){
+	for(u_long va=base; va<base+1024*PAGE_SIZE; va+=PAGE_SIZE){
 		pgdir_walk(pgdir, va, 0, &ppte);
 		if(ppte && (*ppte & PTE_V)){
 			count++;
@@ -548,11 +548,13 @@ int create_self_map(Pde *pgdir, u_int asid, u_long base) {
 u_long pte_va(u_long base, u_int pdeno, u_int pteno) {
 	/* Your Code Here (2/4) */
 	va = (pdeno * PAGE_SIZE + base) | pteno;
+	return va;
 }
 
 u_long pde_va(u_long base, u_int pdeno) {
 	/* Your Code Here (3/4) */
 	va = pdeno* PAGE_SIZE +base;
+	return va;
 }
 
 int remove_all_self_map(Pde *pgdir, u_int asid) {
