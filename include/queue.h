@@ -150,6 +150,24 @@
 
 #define LIST_NEXT(elm, field) ((elm)->field.le_next)
 
+#define LIST_INSERT_AT(type, head, elm, field, index)  \
+	do{      \
+		if((index) == 0){  \
+			LIST_INSERT_HEAD((head), (elm), field);  \
+			}   \
+		else{   \
+				struct type *_var;   \
+				int _count=0;   \
+				LIST_FOREACH(_var, (head), field){   \
+					if(_count==(index)-1){   \
+						LIST_INSERT_AFTER(_var, (elm), field);   \
+						break;   \
+						}   \
+					_count++;   \
+				}   \
+			}   \
+		}while(0)
+
 /*
  * Remove the element "elm" from the list.
  * The "field" name is the link element as above.
