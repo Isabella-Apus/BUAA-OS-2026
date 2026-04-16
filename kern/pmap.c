@@ -358,7 +358,7 @@ int remove_all_self_map(Pde *pgdir, u_int asid) {
 	/* Your Code Here (4/4) */
 	for(u_int i=0;i<1024;i++){
 		if(pgdir[i]==(PADDR(pgdir)|PTE_V)){
-			page_remove(pgdir, asid, i<<22);
+			pgdir[i]=0;
 			count++;
 			u_long base=i<<22;
 			for(u_long va=base; va<base+1024*PAGE_SIZE; va+=PAGE_SIZE){
