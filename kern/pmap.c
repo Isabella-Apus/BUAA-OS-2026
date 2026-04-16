@@ -337,12 +337,7 @@ int create_self_map(Pde *pgdir, u_int asid, u_long base) {
 			page_remove(pgdir, asid, va);
 		}
 	}
-	for(u_int i=0;i<1024;i++){
-		struct Page *pp=page_lookup(pgdir,i<<22,NULL);
-		if(pp==NULL)continue;
-		Pte *pte=(Pte *)pde_va(base,i);
-		*pte=page2pa(pp) | PTE_C_CACHEABLE | PTE_V;
-	}
+	pgdir[PDX(base)]=(PADDR(pgdir)|PTE_V);
 	return count;
 }
 
@@ -361,7 +356,16 @@ u_long pde_va(u_long base, u_int pdeno) {
 int remove_all_self_map(Pde *pgdir, u_int asid) {
 	int count = 0;
 	/* Your Code Here (4/4) */
-
+	for(u_int i=0;i<1024;i++){
+		if(pgdir[i]==(PADDR(pgdir)|PTE_V)){
+			page_remove(pgdir, asid, i<<22);
+			count++;
+			u_long base=i<<22;
+			for(u_long va=base; va<base+1024*PAGE_SIZE; va+=PAGE_SIZE){
+				tlb_invalidate(asid, va);
+			}
+		}
+	}
 	return count;
 }
 
