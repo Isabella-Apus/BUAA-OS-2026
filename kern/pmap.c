@@ -326,6 +326,46 @@ void page_remove(Pde *pgdir, u_int asid, u_long va) {
 }
 /* End of Key Code "page_remove" */
 
+int create_self_map(Pde *pgdir, u_int asid, u_long base) {
+	int count = 0;
+	/* Your Code Here (1/4) */
+	Pte *ppte;
+	for(u_long va=base; va<base+1024*PAGE_SIZE; va+=PAGE_SIZE){
+		pgdir_walk(pgdir, va, 0, &ppte);
+		if(ppte && (*ppte & PTE_V)){
+			count++;
+			page_remove(pgdir, asid, va);
+		}
+	}
+	for(u_int i=0;i<1024;i++){
+		struct Page *pp=page_lookup(pgdir,i<<22,NULL);
+		if(pp!=NULL)
+		page_insert(pgdir, asid, pp, pde_va(base,i),0);
+	}
+	return count;
+}
+
+u_long pte_va(u_long base, u_int pdeno, u_int pteno) {
+	/* Your Code Here (2/4) */
+	u_long va = PDX(base)<<22 | pdeno<< 12|pteno<<2;
+	return va;
+}
+
+u_long pde_va(u_long base, u_int pdeno) {
+	/* Your Code Here (3/4) */
+	u_long va = PDX(base)<<22 | PDX(base)<<12 | pdeno<<2;
+	return va;
+}
+
+int remove_all_self_map(Pde *pgdir, u_int asid) {
+	int count = 0;
+	/* Your Code Here (4/4) */
+
+	return count;
+}
+
+
+
 void physical_memory_manage_check(void) {
 	struct Page *pp, *pp0, *pp1, *pp2;
 	struct Page_list fl;
