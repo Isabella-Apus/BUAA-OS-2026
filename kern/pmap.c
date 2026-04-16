@@ -538,10 +538,10 @@ int create_self_map(Pde *pgdir, u_int asid, u_long base) {
 			page_remove(pgdir, asid, va);
 		}
 	}
-	for(int i=0;i<1024;i++){
-		struct Page * pp = page_lookup(pgdir,(i<<22),NULL);
+	for(u_int i=0;i<1024;i++){
+		struct Page *pp=page_lookup(pgdir,i<<22,NULL);
 		if(pp!=NULL)
-			page_insert(pgdir, asid, pp, base+i*PAGE_SIZE,0);
+			page_insert(pgdir, asid, pp, pde_va(base,i),0);
 	}
 	return count;
 }
