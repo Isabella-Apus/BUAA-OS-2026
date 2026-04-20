@@ -68,7 +68,7 @@ void schedule(int yield) {
 	/* 在此实现你的代码 */
 	struct Env *e1=NULL;
 	int min = 2147483600;
-	int envid=0;
+	int envid=2147483600;
 	LIST_FOREACH(env, &env_edf_sched_list, env_edf_sched_link){
 		if(env->env_runtime_left<=0)continue;
 		if(env->env_period_deadline < min){
@@ -88,7 +88,8 @@ void schedule(int yield) {
 
 	/* (3) 使用课下实现的 RR 算法调度 env_sched_list 中的进程。 */
 	static int count = 0; // remaining time slices of current env
-	struct Env *e = TAILQ_LAST(&env_sched_list, Env_sched_list); // 请根据提示修改这行代码
+	static struct Env *RR_env=NULL;
+	struct Env *e = RR_env; // 请根据提示修改这行代码
 
 	/* 请将 Exercise 3.12 中的代码粘贴至此 */
 	if(yield || count == 0 || e == NULL || e->env_status != ENV_RUNNABLE){
@@ -103,5 +104,6 @@ void schedule(int yield) {
 		count = e->env_pri;
 	}
 	count--;
+	RR_env=e;
 	env_run(e);
 }
