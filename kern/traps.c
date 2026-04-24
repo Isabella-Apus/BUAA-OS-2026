@@ -35,39 +35,37 @@ void do_reserved(struct Trapframe *tf) {
 void do_adel(struct Trapframe *tf){
 	u_long va=tf->cp0_epc;
 	u_long kva = KADDR(va2pa(curenv->env_pgdir, va) | (va & 0xfff));
-	u_int *instr = (int *)kva;
+	u_int *instr = (u_int *)kva;
 	u_int opcode = (*instr >> 26) & 0x3f;
 	u_int rt = (*instr >> 16) & 0x1f;
 	u_int rs = (*instr >> 21) & 0x1f;
 	u_int imm = *instr & 0xffff;
-	if(opcode == 0x23){
 		u_int extend_imm =imm;
 		if(imm & 0x8000) extend_imm |= 0xffff0000;
 		u_int loc = tf->regs[rs] + extend_imm;
 		u_int offset = loc & ~0x3;
-		u_int new_imm = offset - tf->regs[rs];
-		u_int new_inst = (*instr & (~0xffff)) | new_imm;
+		u_int new_imm = offset- tf->regs[rs];
+		u_int new_inst = (*instr & (~0xffff)) | (new_imm & 0xffff);
 		*instr = new_inst;
 		printk("AdEL handled, new imm is : %04x\n", new_inst & 0xffff);
-	}
+	
 }
 
 void do_ades(struct Trapframe *tf){
 	u_long va=tf->cp0_epc;
 	u_long kva = KADDR(va2pa(curenv->env_pgdir, va) | (va & 0xfff));
-	u_int *instr = (int *)kva;
+	u_int *instr = (u_int *)kva;
 	u_int opcode = (*instr >> 26) & 0x3f;
 	u_int rt = (*instr >> 16) & 0x1f;
 	u_int rs = (*instr >> 21) & 0x1f;
 	u_int imm = *instr & 0xffff;
-	if(opcode == 0x2b){
 		u_int extend_imm =imm;
 		if(imm & 0x8000) extend_imm |= 0xffff0000;
 		u_int loc = tf->regs[rs] + extend_imm;
 		u_int offset = loc & ~0x3;
-		u_int new_imm = offset - tf->regs[rs];
-		u_int new_inst = (*instr & (~0xffff)) | new_imm;
+		u_int new_imm=offset - tf->regs[rs];
+		u_int new_inst = (*instr & (~0xffff)) | (new_imm & 0xffff);
 		*instr = new_inst;
 		printk("AdES handled, new imm is : %04x\n", new_inst & 0xffff);
-	}
+	
 }
