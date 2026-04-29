@@ -14,9 +14,9 @@
  *   2. Use variable 'env_sched_list', which contains and only contains all runnable envs.
  *   3. You shouldn't use any 'return' statement because this function is 'noreturn'.
  */
-void schedule(int yield) {
-	static int count = 0; // remaining time slices of current env
-	struct Env *e = curenv;
+//void schedule(int yield) {
+	//static int count = 0; // remaining time slices of current env
+	//struct Env *e = curenv;
 
 	/* We always decrease the 'count' by 1.
 	 *
@@ -35,7 +35,49 @@ void schedule(int yield) {
 	 *   'TAILQ_FIRST', 'TAILQ_REMOVE', 'TAILQ_INSERT_TAIL'
 	 */
 	/* Exercise 3.12: Your code here. */
-	if(yield || count == 0 || e == NULL || e->env_status != ENV_RUNNABLE){
+	//if(yield || count == 0 || e == NULL || e->env_status != ENV_RUNNABLE){
+	//	if(e!=NULL && e->env_status == ENV_RUNNABLE){
+	//		TAILQ_REMOVE(&env_sched_list, e, env_sched_link);
+	//		TAILQ_INSERT_TAIL(&env_sched_list, e, env_sched_link);
+	//	}
+	//	e = TAILQ_FIRST(&env_sched_list);
+	//	if(e==NULL){
+	//		panic("schedule: no runnable envs\n");
+	//	}
+	//	count = e->env_pri;
+//	}
+//	count--;
+//	env_run(e);
+//}
+
+void schedule(int yield){
+	struct Env* env;
+	int min = 2147483600;
+	int minid = 2147483600;
+	struct Env* e1=NULL;
+	if(!LIST_EMPTY(&env_srtf_sched_list)){
+		LIST_FOREACH(env, &env_srtf_sched_list, env_srtf_sched_link){
+			if(env->env_runtime_left < min){
+				min = env->env_runtime_left;
+				e1=env;
+				minid = env->env_id;
+			}else if(env->env_runtime_left == min && env->env_id < minid){
+				e1=env;
+				minid = env->env_id;
+			}
+		}
+		if(e1!=NULL){
+			e1->env_runtime_left--;
+			if(e1->env_runtime_left==0){
+				LIST_REMOVE(e1, env_srtf_sched_link);
+			}
+			env_run(e1);
+		}
+	}
+	static int count = 0;
+	static struct Env* RR_env=NULL;
+	struct Env *e =RR_env;
+	if(yield || count == 0 || e ==NULL || e->env_status != ENV_RUNNABLE){
 		if(e!=NULL && e->env_status == ENV_RUNNABLE){
 			TAILQ_REMOVE(&env_sched_list, e, env_sched_link);
 			TAILQ_INSERT_TAIL(&env_sched_list, e, env_sched_link);
@@ -45,7 +87,9 @@ void schedule(int yield) {
 			panic("schedule: no runnable envs\n");
 		}
 		count = e->env_pri;
+
 	}
 	count--;
+	RR_env=e;
 	env_run(e);
 }

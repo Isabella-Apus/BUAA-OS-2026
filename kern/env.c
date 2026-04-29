@@ -14,6 +14,8 @@ static struct Env_list env_free_list; // Free list
 // Invariant: 'env' in 'env_sched_list' iff. 'env->env_status' is 'RUNNABLE'.
 struct Env_sched_list env_sched_list; // Runnable list
 
+struct Env_srtf_sched_list env_srtf_sched_list;
+
 static Pde *base_pgdir;
 
 static uint32_t asid_bitmap[NASID / 32] = {0};
@@ -146,6 +148,7 @@ void env_init(void) {
 	/* Exercise 3.1: Your code here. (1/2) */
 	LIST_INIT(&env_free_list);
 	TAILQ_INIT(&env_sched_list);
+	LIST_INIT(&env_srtf_sched_list);
 
 	/* Step 2: Traverse the elements of 'envs' array, set their status to 'ENV_FREE' and insert
 	 * them into the 'env_free_list'. Make sure, after the insertion, the order of envs in the
@@ -372,6 +375,18 @@ struct Env *env_create(const void *binary, size_t size, int priority) {
 	/* Exercise 3.7: Your code here. (3/3) */
 	load_icode(e, binary, size);
 	TAILQ_INSERT_HEAD(&env_sched_list, e, env_sched_link);
+
+	return e;
+}
+
+struct Env *env_create_srtf(const void *binary, size_t size, int runtime){
+	struct Env *e;
+	panic_on(env_alloc(&e, 0));
+	e->env_total_runtime = runtime;
+	e->env_runtime_left = runtime;
+	e->env_status = ENV_RUNNABLE;
+	load_icode(e, binary, size);
+	LIST_INSERT_HEAD(&env_srtf_sched_list, e, env_srtf_sched_link);
 
 	return e;
 }
