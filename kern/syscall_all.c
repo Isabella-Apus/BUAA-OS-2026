@@ -8,6 +8,9 @@
 
 extern struct Env *curenv;
 
+int sys_get_ppid(void){
+	return curenv->env_parent_id;
+}
 /* Overview:
  * 	This function is used to print a character on screen.
  *
@@ -531,6 +534,7 @@ void *syscall_table[MAX_SYSNO] = {
     [SYS_cgetc] = sys_cgetc,
     [SYS_write_dev] = sys_write_dev,
     [SYS_read_dev] = sys_read_dev,
+	[SYS_get_ppid] = sys_get_ppid,
 };
 
 /* Overview:
