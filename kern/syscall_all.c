@@ -29,6 +29,7 @@ int sys_shm_new(u_int npage) {
 	}
 	struct Page * pp;
 	shm_pool[num].npage = npage;
+	shm_pool[num].open = 1;
 	for(int i=0;i<npage;i++){
 		if(page_alloc(&pp)<0){
 			return -E_NO_MEM;
@@ -36,7 +37,7 @@ int sys_shm_new(u_int npage) {
 		pp->pp_ref++;
 		shm_pool[num].pages[i] = pp;
 	}
-	return 0;
+	return num;
 }
 
 int sys_shm_bind(int key, u_int va, u_int perm) {
