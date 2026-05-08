@@ -28,8 +28,6 @@ int sys_shm_new(u_int npage) {
 		return -E_SHM_INVALID;
 	}
 	struct Page * pp;
-	shm_pool[num].npage = npage;
-	shm_pool[num].open = 1;
 	for(int i=0;i<npage;i++){
 		if(page_alloc(&pp)<0){
 			return -E_NO_MEM;
@@ -37,6 +35,8 @@ int sys_shm_new(u_int npage) {
 		pp->pp_ref++;
 		shm_pool[num].pages[i] = pp;
 	}
+	shm_pool[num].npage = npage;
+	shm_pool[num].open = 1;
 	return num;
 }
 
