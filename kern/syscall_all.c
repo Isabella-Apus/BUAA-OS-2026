@@ -31,7 +31,7 @@ int sys_shm_new(u_int npage) {
 	for(int i=0;i<npage;i++){
 		if(page_alloc(&pp)<0){
 			for(int j=0;j<i;j++){
-				page_free(shm_pool[num].pages[j]);
+				page_decref(shm_pool[num].pages[j]);
 			}
 			return -E_NO_MEM;
 		}
