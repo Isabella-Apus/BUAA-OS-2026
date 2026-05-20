@@ -55,7 +55,10 @@ int sys_start_dirty_log(u_long va, u_long size) {
 	return log_page_count;
 }
 int sys_set_dirty_log_entry(u_long entry) {
-	if(entry == 0)return 0;
+	if(entry == 0){
+		curenv->log_entry = 0;
+		return 0;
+	}
 	if(is_illegal_va(entry) == 1)return -E_INVAL;
 	curenv->log_entry = entry;
 	return 0;
@@ -80,7 +83,7 @@ int sys_stop_dirty_log() {
 	return log_page_count;
 }
 int sys_get_dirty_log(u_long *ptr) {
-	if(is_illegal_va(*ptr) == 1) return -E_INVAL;
+	if(is_illegal_va(ptr) == 1) return -E_INVAL;
 	 Pte *pte = NULL;
     if (page_lookup(cur_pgdir, (u_long)ptr, &pte) == NULL) {
         return -E_INVAL;
