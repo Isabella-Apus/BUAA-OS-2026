@@ -55,7 +55,7 @@ int sys_start_dirty_log(u_long va, u_long size) {
 	return log_page_count;
 }
 int sys_set_dirty_log_entry(u_long entry) {
-	if(entry == 0)return -1;
+	if(entry == 0)return 0;
 	if(is_illegal_va(entry) == 1)return -E_INVAL;
 	curenv->log_entry = entry;
 	return 0;
@@ -64,7 +64,7 @@ int sys_stop_dirty_log() {
 	if(curenv->log_enabled == 0)return -E_DIRTY_OFF;
 	curenv->log_enabled = 0;
 	int log_page_count = 0;
-	for(u_int i=UTEMP; i<UTOP; i++){
+	for(u_int i=UTEMP; i<UTOP; i+=PAGE_SIZE){
 		Pte *pte=0;
 		struct Page *pp=NULL;
 		pp=page_lookup(curenv->env_pgdir, i, &pte);
@@ -92,6 +92,7 @@ int sys_get_dirty_log(u_long *ptr) {
 	if(dirty_is_empty(&curenv->log_queue)==1)return -E_DIRTY_EMPTY;
 	u_long dirty_page_addr = dirty_remove(&curenv->log_queue);
 	*ptr = dirty_page_addr;
+
 	return 0;
 }
 
