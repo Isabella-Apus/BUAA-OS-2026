@@ -27,6 +27,10 @@ static inline int is_illegal_va_range(u_long va, u_int len) {
 	return va + len < va || va < UTEMP || va + len > UTOP;
 }
 
+static inline int is_illegal_va(u_long va) {
+	return va < UTEMP || va >= UTOP;
+}
+
 
 int sys_start_dirty_log(u_long va, u_long size) {
 	if( va % PAGE_SIZE != 0)return -E_INVAL;
@@ -41,7 +45,7 @@ int sys_start_dirty_log(u_long va, u_long size) {
 		pp=page_lookup(curenv->env_pgdir, i, &pte);
 		if(pp!=NULL){
 			if((*pte) & PTE_V && (*pte) & PTE_D){
-				(*pte) &= PTE_D;
+				(*pte) &= ~PTE_D;
 				(*pte) |= PTE_LOG;
 				log_page_count++;
 				tlb_invalidate(curenv->env_asid, i);
@@ -50,9 +54,46 @@ int sys_start_dirty_log(u_long va, u_long size) {
 	}
 	return log_page_count;
 }
-int sys_set_dirty_log_entry(u_long entry) {}
-int sys_stop_dirty_log() {}
-int sys_get_dirty_log(u_long *ptr) {}
+int sys_set_dirty_log_entry(u_long entry) {
+	if(entry == 0)return -1;
+	if(is_illegal_va(entry) == 1)return -E_INVAL;
+	curenv->log_entry = entry;
+	return 0;
+}
+int sys_stop_dirty_log() {
+	if(curenv->log_enabled == 0)return -E_DIRTY_OFF;
+	curenv->log_enabled = 0;
+	int log_page_count = 0;
+	for(u_int i=UTEMP; i<UTOP; i++){
+		Pte *pte=0;
+		struct Page *pp=NULL;
+		pp=page_lookup(curenv->env_pgdir, i, &pte);
+		if(pp!=NULL){
+			if((*pte) & PTE_V && (*pte) & PTE_LOG){
+				(*pte) &= ~PTE_LOG;
+				(*pte) |= PTE_D;
+				log_page_count++;
+				tlb_invalidate(curenv->env_asid, i);
+			}
+		}
+	}
+	return log_page_count;
+}
+int sys_get_dirty_log(u_long *ptr) {
+	if(is_illegal_va(*ptr) == 1) return -E_INVAL;
+	 Pte *pte = NULL;
+    if (page_lookup(cur_pgdir, (u_long)ptr, &pte) == NULL) {
+        return -E_INVAL;
+    }
+
+    if (!((*pte & PTE_V) && (*pte & PTE_D))) {
+        return -E_INVAL;
+    }
+	if(dirty_is_empty(&curenv->log_queue)==1)return -E_DIRTY_EMPTY;
+	u_long dirty_page_addr = dirty_remove(&curenv->log_queue);
+	*ptr = dirty_page_addr;
+	return 0;
+}
 
 /* Overview:
  * 	This function is used to print a string of bytes on screen.
@@ -143,9 +184,6 @@ int sys_set_tlb_mod_entry(u_int envid, u_int func) {
 /* Overview:
  *   Check 'va' is illegal or not, according to include/mmu.h
  */
-static inline int is_illegal_va(u_long va) {
-	return va < UTEMP || va >= UTOP;
-}
 
 /* Overview:
  *   Allocate a physical page and map 'va' to it with 'perm' in the address space of 'envid'.
