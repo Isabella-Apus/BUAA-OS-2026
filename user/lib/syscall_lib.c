@@ -74,3 +74,33 @@ int syscall_read_dev(void *va, u_int dev, u_int size) {
 	/* Exercise 5.2: Your code here. (2/2) */
 
 }
+
+int syscall_start_dirty_log(u_long va, u_long size) {
+    return msyscall(SYS_start_dirty_log, va, size);
+}
+
+int syscall_set_dirty_log_entry(void (*func_ptr)(struct Trapframe *tf, u_long *dirty_pages)) {
+    return msyscall(SYS_set_dirty_log_entry, func_ptr);
+}
+
+int syscall_stop_dirty_log() {
+    return msyscall(SYS_stop_dirty_log);
+}
+
+int syscall_get_dirty_log(u_long *ptr) {
+    return msyscall(SYS_get_dirty_log, ptr);
+}
+
+void __attribute__((noreturn)) dirty_page_full_entry(struct Trapframe *tf, u_long *dirty_pages) {
+    debugf("[dirty_page_full_entry] tf at 0x%08lx dirty_pages at 0x%08lx\n", tf, dirty_pages);
+    debugf("[dirty_page_full_entry] Dumping dirty pages...\n");
+
+    for (int i = 0; i < ENV_MAX_DIRTY_LOG_COUNT; i += 1) {
+      debugf("[dirty_page_full_entry] [%02d] = [%08lx]\n", i, dirty_pages[i]);
+    }
+
+    debugf("[dirty_page_full_entry] Dumping complete.\n");
+
+    int r = syscall_set_trapframe(0, tf);
+    user_panic("syscall_set_trapframe returned %d", r);
+}

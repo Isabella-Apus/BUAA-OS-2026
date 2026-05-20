@@ -5,6 +5,7 @@
 #include <pmap.h>
 #include <printk.h>
 #include <sched.h>
+#include <dirtyqueue.h>
 
 struct Env envs[NENV] __attribute__((aligned(PAGE_SIZE))); // All environments
 
@@ -266,6 +267,9 @@ int env_alloc(struct Env **new, u_int parent_id) {
 		return r;
 	}
 	e->env_parent_id = parent_id;
+	e->log_enabled = 0;
+	dirty_init(&e->log_queue);
+	e->log_entry = 0;
 
 	/* Step 4: Initialize the sp and 'cp0_status' in 'e->env_tf'.
 	 *   Set the EXL bit to ensure that the processor remains in kernel mode during context

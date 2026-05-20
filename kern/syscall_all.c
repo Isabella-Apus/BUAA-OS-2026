@@ -5,6 +5,7 @@
 #include <printk.h>
 #include <sched.h>
 #include <syscall.h>
+#include <dirtyqueue.h>
 
 extern struct Env *curenv;
 
@@ -18,6 +19,40 @@ void sys_putchar(int c) {
 	printcharc((char)c);
 	return;
 }
+
+static inline int is_illegal_va_range(u_long va, u_int len) {
+	if (len == 0) {
+		return 0;
+	}
+	return va + len < va || va < UTEMP || va + len > UTOP;
+}
+
+
+int sys_start_dirty_log(u_long va, u_long size) {
+	if( va % PAGE_SIZE != 0)return -E_INVAL;
+	if(size % PAGE_SIZE != 0 )return -E_INVAL;
+	if(is_illegal_va_range(va, size)==1)return -E_INVAL;
+	if(curenv->log_enabled == 1)return -E_DIRTY_BUSY;
+	curenv->log_enabled = 1;
+	int log_page_count = 0;
+	for(u_int i=va; i<va+size; i+=PAGE_SIZE){
+		Pte *pte=0;
+		struct Page *pp=NULL;
+		pp=page_lookup(curenv->env_pgdir, i, &pte);
+		if(pp!=NULL){
+			if((*pte) & PTE_V && (*pte) & PTE_D){
+				(*pte) &= PTE_D;
+				(*pte) |= PTE_LOG;
+				log_page_count++;
+				tlb_invalidate(curenv->env_asid, i);
+			}
+		}
+	}
+	return log_page_count;
+}
+int sys_set_dirty_log_entry(u_long entry) {}
+int sys_stop_dirty_log() {}
+int sys_get_dirty_log(u_long *ptr) {}
 
 /* Overview:
  * 	This function is used to print a string of bytes on screen.
@@ -110,13 +145,6 @@ int sys_set_tlb_mod_entry(u_int envid, u_int func) {
  */
 static inline int is_illegal_va(u_long va) {
 	return va < UTEMP || va >= UTOP;
-}
-
-static inline int is_illegal_va_range(u_long va, u_int len) {
-	if (len == 0) {
-		return 0;
-	}
-	return va + len < va || va < UTEMP || va + len > UTOP;
 }
 
 /* Overview:
@@ -531,6 +559,10 @@ void *syscall_table[MAX_SYSNO] = {
     [SYS_cgetc] = sys_cgetc,
     [SYS_write_dev] = sys_write_dev,
     [SYS_read_dev] = sys_read_dev,
+    [SYS_start_dirty_log] = sys_start_dirty_log,
+    [SYS_stop_dirty_log] = sys_stop_dirty_log,
+    [SYS_set_dirty_log_entry] = sys_set_dirty_log_entry,
+    [SYS_get_dirty_log] = sys_get_dirty_log,
 };
 
 /* Overview:

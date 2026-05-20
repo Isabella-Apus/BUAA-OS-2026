@@ -22,6 +22,12 @@ enum {
 	SYS_cgetc,
 	SYS_write_dev,
 	SYS_read_dev,
+	// 新增部分开始
+  SYS_start_dirty_log,
+  SYS_stop_dirty_log,
+  SYS_set_dirty_log_entry,
+  SYS_get_dirty_log,
+  // 新增部分结束
 	MAX_SYSNO,
 };
 
