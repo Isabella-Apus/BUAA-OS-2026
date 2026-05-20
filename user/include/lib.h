@@ -20,6 +20,8 @@ extern const volatile struct Env *env;
 
 #define USED(x) (void)(x)
 
+int syscall_trace_ref2(u_int a, u_int b);
+
 // debugf
 void debugf(const char *fmt, ...);
 

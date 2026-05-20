@@ -4,6 +4,10 @@
 #include <syscall.h>
 #include <trap.h>
 
+int syscall_trace_ref2(u_int a,u_int b){
+	msyscall(SYS_trace_ref2, a, b);
+}
+
 void syscall_putchar(int ch) {
 	msyscall(SYS_putchar, ch);
 }

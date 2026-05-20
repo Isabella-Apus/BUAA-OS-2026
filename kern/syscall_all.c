@@ -19,6 +19,38 @@ void sys_putchar(int c) {
 	return;
 }
 
+int sys_trace_ref2(u_int a, u_int b){
+	int refa=0;
+	int refb=0;
+	struct Page* p=NULL;
+	if(a >= ULIM){
+		refa = -E_INVAL;
+	}
+	else{
+		p=page_lookup(curenv->env_pgdir, a, NULL);
+		if(p==NULL){
+			refa=0;
+		}
+		else{
+			refa = p->pp_ref;
+		}
+	}
+	p=NULL;
+	if(b >= ULIM){
+		refb = -E_INVAL;
+	}
+	else{
+		p=page_lookup(curenv->env_pgdir, b, NULL);
+		if(p==NULL){
+			refb=0;
+		}
+		else{
+			refb = p->pp_ref;
+		}
+	}
+	return refa + 2*refb;
+}
+
 /* Overview:
  * 	This function is used to print a string of bytes on screen.
  *
@@ -531,6 +563,7 @@ void *syscall_table[MAX_SYSNO] = {
     [SYS_cgetc] = sys_cgetc,
     [SYS_write_dev] = sys_write_dev,
     [SYS_read_dev] = sys_read_dev,
+	[SYS_trace_ref2] = sys_trace_ref2,
 };
 
 /* Overview:
