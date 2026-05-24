@@ -5,6 +5,7 @@
 #include <queue.h>
 #include <trap.h>
 #include <types.h>
+#include <dirtyqueue.h>
 
 #define LOG2NENV 10
 #define NENV (1 << LOG2NENV)
@@ -39,6 +40,12 @@ struct Env {
 
 	// Lab 6 scheduler counts
 	u_int env_runs; // number of times we've been env_run'ed
+
+	// 新增部分开始
+    u_int log_enabled;
+    struct DirtyPageQueue log_queue;
+    u_long log_entry;
+   // 新增部分结束
 };
 
 LIST_HEAD(Env_list, Env);

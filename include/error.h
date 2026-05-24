@@ -44,6 +44,13 @@
 // File not a valid executable
 #define E_NOT_EXEC 13
 
+// 尝试在目标进程已启用脏页追踪的情况下，再次启动脏页追踪
+#define E_DIRTY_BUSY 100
+// 尝试在目标进程未启用脏页追踪的情况下，停止脏页追踪
+#define E_DIRTY_OFF 101
+// 尝试在脏页队列为空的情况下，获取脏页记录
+#define E_DIRTY_EMPTY 102
+
 /*
  * A quick wrapper around function calls to propagate errors.
  * Use this with caution, as it leaks resources we've acquired so far.

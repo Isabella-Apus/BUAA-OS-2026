@@ -13,6 +13,12 @@
 #define envs ((const volatile struct Env *)UENVS)
 #define pages ((const volatile struct Page *)UPAGES)
 
+void __attribute__((noreturn)) dirty_page_full_entry(struct Trapframe *tf, u_long *dirty_pages);
+int syscall_start_dirty_log(u_long va, u_long size);
+int syscall_set_dirty_log_entry(void (*func_ptr)(struct Trapframe *tf, u_long *dirty_pages));
+int syscall_stop_dirty_log();
+int syscall_get_dirty_log(u_long *ptr);
+
 // libos
 void exit(void) __attribute__((noreturn));
 
