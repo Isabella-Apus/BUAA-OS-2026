@@ -8,6 +8,7 @@ endif
 
 ifeq ($(call lab-ge,3), true)
 	targets     += env.o env_asm.o sched.o entry.o genex.o traps.o
+	targets 	+= dirtyqueue.o
 endif
 
 ifeq ($(call lab-ge,4), true)
