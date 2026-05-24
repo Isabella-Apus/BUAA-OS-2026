@@ -179,7 +179,7 @@ void do_tlb_mod(struct Trapframe *tf) {
                 // HINT: 脏页队列的容量为 ENV_MAX_DIRTY_LOG_COUNT （dirtyqueue.h）
                 // Lab4-Extra: Your code here. (19 / 19)
 				for(int i=0;i<ENV_MAX_DIRTY_LOG_COUNT;i++){
-					*(u_long *)(user_tf_addr-i*sizeof(u_long))=dirty_remove(&curenv->log_queue);
+					*(u_long *)(tf->regs[29]+i*sizeof(u_long))=dirty_remove(&curenv->log_queue);
 				}
 
                 // 15. 设置陷阱帧的 a0 寄存器为保存的陷阱帧的起始地址
