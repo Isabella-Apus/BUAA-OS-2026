@@ -896,8 +896,14 @@ int traverse_file(const char *path, struct File *file, const char *name, struct 
 				// 3. 把 path 和 name 拼接起来得到下一层文件路径，注意结尾的 '\0'
 				strcpy(curpath, path);
 				int len = strlen(f->f_name);
-				strcpy(curpath+strlen(path), f->f_name);
-				curpath[strlen(path)+len]='\0';
+				if(curpath[strlen(path)-1]!='/'){
+					curpath[strlen(path)] = '/';
+					strcpy(curpath+strlen(path)+1, f->f_name);
+					curpath[strlen(path)+len+1]='\0';
+				}else{
+					strcpy(curpath+strlen(path), f->f_name);
+					curpath[strlen(path)+len]='\0';
+				}
 				// 提示：我们没有实现 strcat 工具函数，你可以用 strcpy 实现拼接
 				// 4. 递归调用 traverse_file 函数
 				traverse_file(curpath,f, name, res);
