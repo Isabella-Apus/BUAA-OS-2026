@@ -34,3 +34,5 @@ extern uint32_t *bitmap;
 int map_block(u_int);
 int alloc_block(void);
 void dirty_fcb(struct File *f);
+
+int find_files(const char *path, const char *name, struct Find_res *res);
