@@ -891,7 +891,7 @@ int list_dir_entries(struct File *ls_dir, u_int all, struct Ls_res *res) {
 						strcpy(res->file_name[res->count-1], f->f_name);
 					}
 				}
-			if(all == 1){
+			if(all != 0){
 				if(f->f_name[0]=='.'){
 					if(f->f_type == FTYPE_DIR){
 						res->count++;
