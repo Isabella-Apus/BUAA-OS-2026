@@ -63,7 +63,13 @@ int file_seal(char *path) {
 	// 调用 file_digest() 计算当前文件的全文件摘要。
 	// 然后填写该文件的 FileVerity 结构体，
 	// 需要填写的字段有：v_magic、v_flags、v_size 和 v_digest。
-
+	struct FileVerity *fv = file_verity(f);
+	if((r = file_digest(f, &(fv->v_digest))) < 0){
+		return r;
+	}
+	fv->v_magic = FVERITY_MAGIC;
+	fv->v_flags = FVERITY_SEALED;
+	fv->v_size = f->f_size;
 	// Lab5-Extra: End (1/6).
 
 	file_close(f);
@@ -89,6 +95,14 @@ int file_verify(struct File *f) {
 
 	// Lab5-Extra: Your code here. (2/6)
 	// 调用 file_digest() 重新计算摘要，并与 v->v_digest 比较。
+	uint32_t digest = 0;
+	int r;
+	if((r = file_digest(f, &digest))<0){
+		return r;
+	}
+	if(v->v_digest != digest){
+		return -E_VERIFY;
+	}
 
 	// Lab5-Extra: End (2/6).
 

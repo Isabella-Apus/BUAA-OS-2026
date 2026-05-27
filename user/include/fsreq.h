@@ -14,8 +14,33 @@ enum {
 	FSREQ_DIRTY,
 	FSREQ_REMOVE,
 	FSREQ_SYNC,
+	// -------------- 新增开始  --------------
+	FSREQ_DEBUG_CORRUPT,
+	FSREQ_SEAL,
+	FSREQ_VERIFY,
+	// -------------- 新增结束  --------------
 	MAX_FSREQNO,
 };
+
+// -------------- 新增开始  --------------
+
+struct Fsreq_debug_corrupt {
+	char req_path[MAXPATHLEN];
+	u_int req_block_index;
+	u_int req_byte_offset;
+	u_int req_value;
+};
+
+// 请求结构体
+struct Fsreq_path {
+	// Lab5-Extra: Your code here. (3/6)
+	// 只需要 req_path 参数。
+	char req_path[MAXPATHLEN];
+
+	// Lab5-Extra: End (3/6).
+};
+
+// -------------- 新增结束  --------------
 
 struct Fsreq_open {
 	char req_path[MAXPATHLEN];

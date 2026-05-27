@@ -271,3 +271,19 @@ int remove(const char *path) {
 int sync(void) {
 	return fsipc_sync();
 }
+
+// -------------- 新增开始  --------------
+
+int fs_debug_corrupt(const char *path, u_int block_index, u_int byte_offset, u_int value) {
+	return fsipc_debug_corrupt(path, block_index, byte_offset, value);
+}
+
+// -------------- 新增结束  --------------
+
+int fseal(const char *path){
+	return fsipc_seal(path);
+}
+
+int fverify(const char *path){
+	return fsipc_verify(path);
+}
