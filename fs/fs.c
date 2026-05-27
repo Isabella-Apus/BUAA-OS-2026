@@ -866,3 +866,67 @@ int file_remove(char *path) {
 
 	return 0;
 }
+
+int list_dir_entries(struct File *ls_dir, u_int all, struct Ls_res *res) {
+	u_int nblock;
+	nblock = ls_dir->f_size / BLOCK_SIZE;
+
+	for (int i = 0; i < nblock; i++) {
+		void *blk;
+		try(file_get_block(ls_dir, i, &blk));
+		struct File *files = (struct File *)blk;
+
+		for (struct File *f = files; f < files + FILE2BLK; ++f) {
+			// 按照“行为规则”表述，对当前磁盘块中的每一个文件控制块 f，
+			// 完成函数的核心功能。具体功能请参考题面要求。
+			// lab5-exam: Your code here. (1/3)
+			if(all==0){
+				if(f->f_name[0]!='\0'&&f->f_name[0]!='.'){
+					if(f->f_type == FTYPE_DIR){
+						res->count++;
+						strcpy(res->file_name[res->count-1], f->f_name);
+						res->file_name[res->count-1][strlen(f->f_name)]='/';
+						res->file_name[res->count-1][strlen(f->f_name)+1]='\0';
+					}else{
+						res->count++;
+						strcpy(res->file_name[res->count-1], f->f_name);
+					}
+				}
+			}else{
+				if(f->f_name[0]=='.'){
+					if(f->f_type == FTYPE_DIR){
+						res->count++;
+						strcpy(res->file_name[res->count-1], f->f_name);
+						res->file_name[res->count-1][strlen(f->f_name)]='/';
+						res->file_name[res->count-1][strlen(f->f_name)+1]='\0';
+					}else{
+						res->count++;
+						strcpy(res->file_name[res->count-1], f->f_name);
+					}
+
+				}
+			}
+		}
+	}
+	return 0;
+}
+
+int list_files(const char *path, u_int all, struct Ls_res *res) {
+	struct File *ls_dir;
+	char path1[MAXPATHLEN];
+	strcpy(path1, path);  // 将 const char* 转为 char*
+
+	// 找到 path 对应的目录。提示：可能会用到 walk_path。
+	// lab5-exam: Your code here. (2/3)
+	if(strlen(path1) == 0 || strlen(path)>= MAXPATHLEN){
+		return -E_BAD_PATH;
+	}
+	if(walk_path(path1, 0, &ls_dir, 0)!=0){
+		return -E_NOT_FOUND;
+	}
+
+	// 调用辅助函数，完成核心功能。
+	// lab5-exam: Your code here. (3/3)
+	return list_dir_entries(ls_dir, all, res);
+
+}

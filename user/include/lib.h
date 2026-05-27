@@ -13,6 +13,13 @@
 #define envs ((const volatile struct Env *)UENVS)
 #define pages ((const volatile struct Page *)UPAGES)
 
+#define MAXLSENTRY (MAXNAMELEN + 2)
+#define MAXLSNUM ((PAGE_SIZE - sizeof(int)) / MAXLSENTRY)
+struct Ls_res {
+	char file_name[MAXLSNUM][MAXLSENTRY];
+	int count;
+};
+
 // libos
 void exit(void) __attribute__((noreturn));
 
@@ -100,6 +107,7 @@ int fsipc_dirty(u_int, u_int);
 int fsipc_remove(const char *);
 int fsipc_sync(void);
 int fsipc_incref(u_int);
+int fsipc_ls(const char *path, u_int all, struct Ls_res *res);
 
 // fd.c
 int close(int fd);
@@ -118,6 +126,7 @@ int read_map(int fd, u_int offset, void **blk);
 int remove(const char *path);
 int ftruncate(int fd, u_int size);
 int sync(void);
+int file_list(const char *path, u_int all, struct Ls_res *res);
 
 #define user_assert(x)                                                                             \
 	do {                                                                                       \

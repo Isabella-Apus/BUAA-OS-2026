@@ -271,3 +271,7 @@ int remove(const char *path) {
 int sync(void) {
 	return fsipc_sync();
 }
+
+int file_list(const char *path, u_int all, struct Ls_res *res) {
+	return fsipc_ls(path, all, res);
+}

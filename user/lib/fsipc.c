@@ -140,3 +140,15 @@ int fsipc_remove(const char *path) {
 int fsipc_sync(void) {
 	return fsipc(FSREQ_SYNC, fsipcbuf, 0, 0);
 }
+
+int fsipc_ls(const char *path, u_int all, struct Ls_res *res) {
+	if (path[0] == '\0' || strlen(path) >= MAXPATHLEN) {
+		return -E_BAD_PATH;
+	}
+
+	struct Fsreq_ls *req = (struct Fsreq_ls *)fsipcbuf;
+	strcpy((char *)req->req_path, path);
+	req->req_all = all;
+
+	return fsipc(FSREQ_LS, req, res, 0);
+}
