@@ -6,8 +6,12 @@ include $(user_dir)/include.mk
 USERLIB     := $(addprefix $(user_dir)/, $(USERLIB))
 USERAPPS    := $(addprefix $(user_dir)/, $(USERAPPS))
 
-FSLIB       := fs.o ide.o
+FSLIB       := fs.o ide.o verity_util.o verity_core.o
 FSIMGFILES  := rootfs/motd rootfs/newmotd $(USERAPPS) $(fs-files)
+
+.PHONY: all clean image
+
+all: serv.x check.x $(FSLIB)
 
 .PRECIOUS: %.b %.b.c
 %.x: %.b.c
@@ -19,6 +23,15 @@ FSIMGFILES  := rootfs/motd rootfs/newmotd $(USERAPPS) $(fs-files)
 %.b: %.o $(USERLIB) $(FSLIB)
 	$(LD) -o $@ $(LDFLAGS) -T $(user_dir)/user.lds $^
 
+serv.b: serv.server verity_serv.server $(USERLIB) $(FSLIB)
+	$(LD) -o $@ $(LDFLAGS) -T $(user_dir)/user.lds $^
+
+serv.server: serv.c
+	$(CC) $(CFLAGS) $(INCLUDES) -c -o $@ $<
+
+verity_serv.server: verity_serv.c
+	$(CC) $(CFLAGS) $(INCLUDES) -c -o $@ $<
+
 %.o: %.c
 	$(CC) $(CFLAGS) $(INCLUDES) -c -o $@ $<
 
@@ -27,12 +40,8 @@ FSIMGFILES  := rootfs/motd rootfs/newmotd $(USERAPPS) $(fs-files)
 
 %.o: $(user_dir)/lib.h
 
-.PHONY: all clean image
-
-all: serv.x check.x $(FSLIB)
-
 clean:
-	rm -rf *~ *.o *.b.c *.b *.x
+	rm -rf *~ *.o *.server *.b.c *.b *.x
 
 image: $(tools_dir)/fsformat
 	dd if=/dev/zero of=../target/fs.img bs=4096 count=1024 2>/dev/null
